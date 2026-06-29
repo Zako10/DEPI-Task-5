@@ -1,0 +1,14 @@
+﻿@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<h1 class="mb-3">Movies</h1>
+<div class="row g-4">
+@foreach (var movie in Model)
+{
+    <div class="col-12 col-sm-6 col-lg-4">
+        <partial name="_MovieCard" model="movie" />
+    </div>
+}
+</div>

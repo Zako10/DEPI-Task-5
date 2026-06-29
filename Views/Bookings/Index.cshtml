@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+<h1>My bookings</h1>
+<div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Movie</th><th>Where</th><th>When</th><th>Seats</th><th>Total</th><th>Status</th><th></th></tr></thead>
+<tbody>
+@foreach (var booking in Model)
+{
+    <tr>
+        <td>@booking.Showtime?.Movie?.Title</td>
+        <td>@booking.Showtime?.Hall?.Cinema?.Name - @booking.Showtime?.Hall?.Name</td>
+        <td>@booking.Showtime?.StartsAt.ToString("MMM d, yyyy h:mm tt")</td>
+        <td>@booking.Seats</td>
+        <td>@booking.TotalPrice.ToString("C")</td>
+        <td>@(booking.IsCancelled ? "Cancelled" : "Active")</td>
+        <td>
+        @if (!booking.IsCancelled && booking.Showtime?.StartsAt > DateTime.Now)
+        {
+            <form asp-action="Cancel" asp-route-id="@booking.Id" method="post"><button class="btn btn-outline-danger btn-sm" type="submit">Cancel</button></form>
+        }
+        </td>
+    </tr>
+}
+</tbody></table></div>

@@ -1,0 +1,27 @@
+﻿html { font-size: 14px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+html { position: relative; min-height: 100%; }
+body { margin-bottom: 72px; background: #f6f7fb; color: #1f2933; }
+.navbar { box-shadow: 0 8px 24px rgba(31,41,51,.06); }
+.footer { position: absolute; bottom: 0; width: 100%; white-space: nowrap; line-height: 60px; background: #fff; }
+
+.hero { min-height: 360px; border-radius: 8px; padding: clamp(2rem, 5vw, 4rem); display: flex; align-items: center; background: linear-gradient(rgba(10,16,24,.68), rgba(10,16,24,.68)), url('/uploads/posters/placeholder.svg') center/280px repeat, #111827; color: #fff; }
+.hero h1 { max-width: 760px; font-size: clamp(2.2rem, 5vw, 4.8rem); line-height: 1; letter-spacing: 0; }
+.hero p { max-width: 640px; }
+
+.card { border: 0; border-radius: 8px; box-shadow: 0 12px 34px rgba(31,41,51,.08); }
+.movie-card .card-img-top { aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px 8px 0 0; background: #17202a; }
+.poster-lg { width: 100%; max-height: 620px; object-fit: cover; border-radius: 8px; box-shadow: 0 12px 34px rgba(31,41,51,.14); }
+.poster-preview { width: 100%; max-width: 280px; border-radius: 8px; object-fit: cover; }
+.thumb { width: 56px; height: 80px; object-fit: cover; border-radius: 6px; }
+.booking-total { font-size: 1.25rem; padding: 1rem; background: #fff; border-radius: 8px; }
+.error-page { min-height: 55vh; display: grid; place-items: center; text-align: center; align-content: center; gap: 1rem; }
+.error-page h1 { font-size: clamp(4rem, 12vw, 8rem); }
+.table { background: #fff; border-radius: 8px; overflow: hidden; }
+
+@media (max-width: 576px) {
+    .hero { min-height: 300px; }
+    .table { font-size: .92rem; }
+    .btn { white-space: normal; }
+}

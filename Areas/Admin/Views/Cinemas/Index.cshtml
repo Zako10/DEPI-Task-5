@@ -1,0 +1,8 @@
+﻿@model IEnumerable<Cinema>
+@{
+    ViewData["Title"] = "Manage Cinemas";
+}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1>Cinemas</h1><a class="btn btn-primary" asp-action="Create">Create</a></div>
+<table class="table"><thead><tr><th>Name</th><th>City</th><th>Address</th><th>Halls</th><th></th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.Name</td><td>@item.City</td><td>@item.Address</td><td>@item.Halls.Count</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Id">Edit</a> <form class="d-inline" asp-action="Delete" asp-route-id="@item.Id" method="post"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr> }
+</tbody></table>

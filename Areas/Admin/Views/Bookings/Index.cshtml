@@ -1,0 +1,8 @@
+﻿@model IEnumerable<Booking>
+@{
+    ViewData["Title"] = "All Bookings";
+}
+<h1>All bookings</h1>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>User</th><th>Movie</th><th>Showtime</th><th>Seats</th><th>Total</th><th>Status</th></tr></thead><tbody>
+@foreach (var booking in Model) { <tr><td>@booking.User?.Email</td><td>@booking.Showtime?.Movie?.Title</td><td>@booking.Showtime?.StartsAt.ToString("MMM d, yyyy h:mm tt")</td><td>@booking.Seats</td><td>@booking.TotalPrice.ToString("C")</td><td>@(booking.IsCancelled ? "Cancelled" : "Active")</td></tr> }
+</tbody></table></div>

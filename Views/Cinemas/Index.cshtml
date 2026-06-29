@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Cinema>
+@{
+    ViewData["Title"] = "Cinemas";
+}
+
+<h1 class="mb-3">Cinemas</h1>
+<div class="row g-4">
+@foreach (var cinema in Model)
+{
+    <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h4">@cinema.Name</h2>
+            <p class="text-muted">@cinema.Address, @cinema.City</p>
+            <h3 class="h6">Halls</h3>
+            <ul class="list-unstyled mb-0">
+            @foreach (var hall in cinema.Halls)
+            {
+                <li>@hall.Name - @hall.Capacity seats</li>
+            }
+            </ul>
+        </div></div>
+    </div>
+}
+</div>

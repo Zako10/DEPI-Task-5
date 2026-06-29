@@ -1,0 +1,43 @@
+﻿@model MovieDetailsViewModel
+@{
+    ViewData["Title"] = Model.Movie.Title;
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <img class="poster-lg" src="@(Model.Movie.PosterPath ?? "/uploads/posters/placeholder.svg")" alt="@Model.Movie.Title poster" />
+    </div>
+    <div class="col-md-8">
+        <h1>@Model.Movie.Title</h1>
+        <p class="text-muted">@Model.Movie.Category?.Name - @Model.Movie.DurationMinutes minutes - Age @Model.Movie.AgeRating+</p>
+        <p>@Model.Movie.Description</p>
+        <h2 class="h4 mt-4">Showtimes</h2>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Cinema</th><th>Hall</th><th>Starts</th><th>Price</th><th>Seats left</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var showtime in Model.Showtimes)
+                {
+                    <tr>
+                        <td>@showtime.CinemaName</td>
+                        <td>@showtime.HallName</td>
+                        <td>@showtime.StartsAt.ToString("MMM d, yyyy h:mm tt")</td>
+                        <td>@showtime.TicketPrice.ToString("C")</td>
+                        <td>@showtime.AvailableSeats</td>
+                        <td>
+                            @if (!showtime.HasStarted && showtime.AvailableSeats > 0)
+                            {
+                                <a class="btn btn-primary btn-sm" asp-controller="Bookings" asp-action="Create" asp-route-showtimeId="@showtime.Id">Book</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Unavailable</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
